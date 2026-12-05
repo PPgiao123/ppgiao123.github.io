@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PlayWord — Offline English Vocabulary Trainer &amp; Word Duels | PPgiao123</title>
-  <meta name="description" content="Master English words offline with FSRS-4.5 spaced repetition, 16 regional exam wordbooks, 24,000-word vocabulary testing, and 5 solo word duel modes. Zero ads, zero sign-in.">
+  <meta name="description" content="Master English words offline with FSRS-4.5 spaced repetition, 48 UK RP IPA phonemes, 12 grammar modules, study pet companions, 16 exam wordbooks, and 5 2D storybook solo word-duel modes.">
   <link rel="icon" type="image/png" href="../assets/playword/icon.png">
   <link rel="apple-touch-icon" href="../assets/playword/icon.png">
 
   <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="PlayWord — Offline English Vocabulary Trainer &amp; Word Duels">
-  <meta property="og:description" content="FSRS-4.5 review, 16 exam wordbooks, 24k vocabulary assessment, and 5 fast solo word duel modes. 100% offline &amp; ad-free.">
+  <meta property="og:description" content="FSRS-4.5 review, 48 offline IPA phonemes, study pet companions, 16 exam wordbooks, and 5 2D storybook solo word-duel modes. 100% offline &amp; ad-free.">
   <meta property="og:url" content="https://ppgiao123.github.io/PlayWord/">
   <meta property="og:image" content="https://ppgiao123.github.io/assets/playword/feature-graphic.png">
   <meta property="og:image:width" content="1024">
@@ -20,7 +20,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PlayWord — Offline English Vocabulary Trainer &amp; Word Duels">
-  <meta name="twitter:description" content="FSRS-4.5 review, 16 exam wordbooks, 24k vocabulary assessment, and 5 fast solo word duel modes. 100% offline &amp; ad-free.">
+  <meta name="twitter:description" content="FSRS-4.5 review, 48 offline IPA phonemes, study pet companions, 16 exam wordbooks, and 5 2D storybook solo word-duel modes. 100% offline &amp; ad-free.">
   <meta name="twitter:image" content="https://ppgiao123.github.io/assets/playword/feature-graphic.png">
 
   <style>
@@ -943,7 +943,7 @@
           </div>
           <h1>Learn Every Word. Win Every Duel.</h1>
           <p class="hero-subtitle">
-            Master English vocabulary offline with FSRS-4.5 memory scheduling, 16 regional exam wordbooks, 12,853 real-context sentences, 24k vocabulary assessment, and 5 fast solo word-duel modes.
+            Master English vocabulary offline with FSRS-4.5 memory scheduling, 48 offline UK RP IPA phonemes, 12 grammar modules, 8 study pet companions, 16 regional exam wordbooks, and 5 2D storybook solo word-duel modes.
           </p>
 
           <div class="cta-row">
@@ -962,7 +962,7 @@
                 <path d="M12 18v3"/>
               </svg>
               <span class="cta-label">Windows Edition</span>
-              <span class="cta-pill">v1.0.0 Ready</span>
+              <span class="cta-pill">v1.4.0 Ready</span>
             </button>
           </div>
 
@@ -993,23 +993,27 @@
             <div class="preview-tabs" role="tablist" aria-label="Select app view">
               <button type="button" class="preview-tab is-active" role="tab" aria-selected="true"
                 data-src="../assets/playword/shot-study.png"
-                data-alt="PlayWord daily FSRS study card with example sentence, TTS audio, and verb forms"
-                data-caption="FSRS-4.5 Card · Real Context Sentences &amp; Verb Forms">Study Card</button>
+                data-alt="PlayWord daily FSRS study card with example sentence, dual UK/US IPA audio, and verb forms"
+                data-caption="FSRS-4.5 Card · Dual UK/US IPA, Context Sentences &amp; Verb Forms">Study Card</button>
               <button type="button" class="preview-tab" role="tab" aria-selected="false"
                 data-src="../assets/playword/shot-home.png"
-                data-alt="PlayWord warm-paper daily learning hub with quick lookup and mistake clinic"
-                data-caption="Warm Paper Hub · Daily Quota, Quick Lookup &amp; Audio">Daily Hub</button>
+                data-alt="PlayWord warm-paper daily learning hub with study pet companion and quick lookup"
+                data-caption="Daily Hub · Study Pet Companion, Daily Quota &amp; Walkman Audio">Daily Hub</button>
+              <button type="button" class="preview-tab" role="tab" aria-selected="false"
+                data-src="../assets/playword/shot-arcade.png"
+                data-alt="PlayWord 2D storybook battle arcade lobby showcasing five solo word duel modes"
+                data-caption="5-Mode Arcade · Hand-Painted Storybook Stages &amp; Pet Skills">5-Mode Arcade</button>
               <button type="button" class="preview-tab" role="tab" aria-selected="false"
                 data-src="../assets/playword/shot-duel.png"
-                data-alt="PlayWord solo tug-of-war vocabulary duel against AI opponent"
-                data-caption="Solo Word Duel · Outscore AI Opponents Across 5 Modes">Word Duel</button>
+                data-alt="PlayWord 2D storybook tug-of-war vocabulary duel against AI opponent"
+                data-caption="Live Word Duel · Bespoke Pet Poses &amp; Real-Time Rope Physics">Word Duel</button>
             </div>
             <div class="preview-stage">
               <button type="button" id="hero-preview-zoom" aria-label="Enlarge PlayWord screenshot">
-                <img id="hero-preview-img" src="../assets/playword/shot-study.png" alt="PlayWord daily FSRS study card with example sentence, TTS audio, and verb forms">
+                <img id="hero-preview-img" src="../assets/playword/shot-study.png" alt="PlayWord daily FSRS study card with example sentence, dual UK/US IPA audio, and verb forms">
               </button>
             </div>
-            <p class="preview-caption" id="hero-preview-caption">FSRS-4.5 Card &middot; Real Context Sentences &amp; Verb Forms</p>
+            <p class="preview-caption" id="hero-preview-caption">FSRS-4.5 Card &middot; Dual UK/US IPA, Context Sentences &amp; Verb Forms</p>
           </div>
         </div>
       </div>
@@ -1038,31 +1042,31 @@
         <article class="shot-card">
           <button type="button" class="shot-trigger"
             data-lightbox-src="../assets/playword/shot-home.png"
-            data-lightbox-caption="Warm Paper Hub — Daily study goal, mistake clinic, audio commute mode, and streak tracking">
-            <img src="../assets/playword/shot-home.png" alt="PlayWord Warm Paper home dashboard screenshot" loading="lazy">
+            data-lightbox-caption="Daily Hub &amp; Study Pet — Grow 8 cat and dog study companions with daily check-ins, audio Walkman, and mistake clinic">
+            <img src="../assets/playword/shot-home.png" alt="PlayWord Warm Paper home dashboard with Study Pet companion" loading="lazy">
           </button>
-          <h3 class="shot-title">Warm Paper Dashboard</h3>
-          <p class="shot-desc">Low-glare Warm Paper default theme with instant word search and daily targets.</p>
+          <h3 class="shot-title">Daily Hub &amp; Study Pet</h3>
+          <p class="shot-desc">Warm Paper eye-care hub with 8 unlockable cat &amp; dog study companions and 2-minute micro-habits.</p>
         </article>
 
         <article class="shot-card">
           <button type="button" class="shot-trigger"
-            data-lightbox-src="../assets/playword/shot-amber.png"
-            data-lightbox-caption="Amber Paper Theme — Three eye-care presets (Warm Paper, Amber Paper, Midnight Dark)">
-            <img src="../assets/playword/shot-amber.png" alt="PlayWord Amber Paper theme screenshot" loading="lazy">
+            data-lightbox-src="../assets/playword/shot-ipa.png"
+            data-lightbox-caption="48 UK RP IPA Lab — Drill all 48 English sounds and 121 pre-baked demonstration words with 4-stage algorithmic mastery">
+            <img src="../assets/playword/shot-ipa.png" alt="PlayWord 48 IPA phonetics lab matrix screenshot" loading="lazy">
           </button>
-          <h3 class="shot-title">Eye-Care Themes</h3>
-          <p class="shot-desc">Switch freely between Warm Paper, Amber Paper, and Midnight Dark for night study.</p>
+          <h3 class="shot-title">48 UK RP IPA Lab</h3>
+          <p class="shot-desc">Offline British RP audio for every phoneme and 121 example words with 4-stage mastery tracking.</p>
         </article>
 
         <article class="shot-card">
           <button type="button" class="shot-trigger"
             data-lightbox-src="../assets/playword/shot-lexicon.png"
-            data-lightbox-caption="16 Exam Wordbooks — Browse A–Z entries across IELTS, TOEFL, GRE, GSAT, HKDSE, and ЕГЭ">
+            data-lightbox-caption="16 Exam Wordbooks — Browse A–Z entries across IELTS, TOEFL, GRE, TGAT, GSAT, HKDSE, and ЕГЭ with A1–C2 CEFR badges">
             <img src="../assets/playword/shot-lexicon.png" alt="PlayWord IELTS wordbook browser screenshot" loading="lazy">
           </button>
           <h3 class="shot-title">16 Exam Wordbooks</h3>
-          <p class="shot-desc">Region-aware decks tailored for IELTS, TOEFL, GRE, GSAT, HKDSE, and Russian ЕГЭ.</p>
+          <p class="shot-desc">Region-aware decks tailored for IELTS, TOEFL, GRE, TGAT, GSAT, HKDSE, and Russian ЕГЭ.</p>
         </article>
       </div>
 
@@ -1070,21 +1074,21 @@
         <div class="duel-stage">
           <button type="button" class="shot-trigger"
             data-lightbox-src="../assets/playword/shot-duel.png"
-            data-lightbox-caption="Solo Word Duels — Tug-of-war, Affix Forge, Bug Swat, Syntax Stack, and Sonic Radar">
-            <img src="../assets/playword/shot-duel.png" alt="PlayWord tug-of-war AI duel mode screenshot" loading="lazy">
+            data-lightbox-caption="2D Storybook Word Duels — Tug-of-War, Affix Forge, Grammar Detective, Syntax Cannon, and Sonic Radar">
+            <img src="../assets/playword/shot-duel.png" alt="PlayWord 2D storybook tug-of-war AI duel mode screenshot" loading="lazy">
           </button>
         </div>
         <div class="duel-copy">
-          <div class="section-kicker">5 Solo Word Duels</div>
+          <div class="section-kicker">5 2D Storybook Word Duels</div>
           <h3>Turn Weak Words into Fast Reflexes</h3>
           <p>
-            Words you hesitate on flow automatically into five brisk solo arena challenges against three adaptive AI opponents: Meaning Tug-of-War, Affix Forge, Error Bug Swat, Syntax Stack, and Sonic Radar. Play offline anytime with tactile hit-stop and streak bonuses.
+            Words you hesitate on flow automatically into five hand-painted solo arena challenges with your Study Pet fighting beside you against adaptive AI rivals: Meaning Tug-of-War, Affix Forge, Grammar Detective, Syntax Cannon, and Sonic Radar. Play 100% offline with bespoke pet poses, active companion skills, and tactile hit-stop.
           </p>
           <div class="pill-list">
             <span class="info-pill">Tug-of-War</span>
             <span class="info-pill">Affix Forge</span>
-            <span class="info-pill">Error Bug Swat</span>
-            <span class="info-pill">Syntax Stack</span>
+            <span class="info-pill">Grammar Detective</span>
+            <span class="info-pill">Syntax Cannon</span>
             <span class="info-pill">Sonic Radar</span>
           </div>
         </div>
@@ -1109,8 +1113,8 @@
             </svg>
           </div>
           <div>
-            <h3>FSRS-4.5 Memory Engine</h3>
-            <p>Calculates real-time memory stability across multi-day reviews—12,853 curated words, 12,413 authentic context sentences, and 2,928 complete verb conjugation sets.</p>
+            <h3>FSRS-4.5 Memory &amp; 12,853 Words</h3>
+            <p>Calculates real-time memory stability across multi-day reviews—12,853 curated words, 12,413 authentic context sentences, A1–C2 CEFR badges, 2,928 complete verb sets, and 1,141 gradable adjective sets.</p>
           </div>
         </article>
 
@@ -1121,8 +1125,8 @@
             </svg>
           </div>
           <div>
-            <h3>16 Exam Wordbooks &amp; 24k Test</h3>
-            <p>Switch cleanly between regional wordbooks (IELTS, TOEFL, GRE, Gaokao, CET-4/6, GSAT, HKDSE, Russian ЕГЭ) and measure true vocabulary size against 24,000 ranked words.</p>
+            <h3>48 IPA Lab, 12 Grammar Modules &amp; 24k Test</h3>
+            <p>Drill all 48 British RP phonemes with offline audio, train across 12 structured grammar modules (1,690 exercises + CEFR placement), and measure active vocabulary across 24,000 ranked words.</p>
           </div>
         </article>
 
@@ -1135,8 +1139,8 @@
             </svg>
           </div>
           <div>
-            <h3>9 Interface Languages</h3>
-            <p>Full offline UI support in 简体中文, 繁體中文, Русский, ภาษาไทย, Tiếng Việt, Indonesia, Melayu, 日本語, and 한국어 with bundled CJK, Thai, and IPA fonts.</p>
+            <h3>8 Study Pets &amp; 9 Interface Languages</h3>
+            <p>Unlock 4 cat and 4 dog companions with battle skills and dynamic launcher icons—paired with 16 regional exam decks and full offline UI in 简体中文, 繁體中文, Русский, ภาษาไทย, Tiếng Việt, Indonesia, Melayu, 日本語, and 한국어.</p>
           </div>
         </article>
 
@@ -1147,8 +1151,8 @@
             </svg>
           </div>
           <div>
-            <h3>Offline Audio &amp; Local Backup</h3>
-            <p>Hands-free audio commute player, weekly study heatmap, offline device TTS accents, and instant compressed backup codes (<code>PW1:</code>)—zero servers or tracking.</p>
+            <h3>Eye-Care Themes, Audio &amp; Local Backup</h3>
+            <p>Warm Paper, Midnight Dark, and Custom Theme Color Picker with 3 font styles, hands-free Walkman audio, weekly study stats, and compressed <code>PW1:</code> backup codes—zero servers or tracking.</p>
           </div>
         </article>
       </div>
@@ -1266,7 +1270,7 @@
         playBtn.addEventListener("click", function () {
           openCtaModal(
             "Android Release (Google Play)",
-            "PlayWord is preparing its Google Play Android release alongside the v1.0.0 Windows edition. Contact PPgiao123 by email for closed testing invitations or release notifications.",
+            "PlayWord v1.4.0 is rolling out on Google Play alongside the v1.4.0 Windows desktop edition. Contact PPgiao123 by email for closed testing invitations or release notifications.",
             EMAIL_SUPPORT_HREF,
             "Contact Developer"
           );
@@ -1275,12 +1279,12 @@
 
       var winBtn = document.getElementById("cta-windows-build");
       if (PLAYWORD_LINKS.windowsUrl) {
-        promoteButtonToLink(winBtn, PLAYWORD_LINKS.windowsUrl, "v1.0.0");
+        promoteButtonToLink(winBtn, PLAYWORD_LINKS.windowsUrl, "v1.4.0");
       } else {
         winBtn.addEventListener("click", function () {
           openCtaModal(
-            "PlayWord v1.0.0 for Windows",
-            "PlayWord v1.0.0 standalone Windows x64 edition runs 100% offline with full keyboard shortcuts, D3D11 rendering, and PW1 backup code transfer.",
+            "PlayWord v1.4.0 for Windows",
+            "PlayWord v1.4.0 standalone Windows x64 edition runs 100% offline with bundled local neural TTS, keyboard shortcuts, D3D11 rendering, and PW1 backup code transfer.",
             EMAIL_SUPPORT_HREF,
             "Request Support / Feedback"
           );
