@@ -19,22 +19,36 @@ ppgiao123.github.io/
 │   │   ├── shot-keylock.png          # Level 07 钥匙锁链实机截图
 │   │   ├── shot-hub.png              # 45 关与每日/随机模式实机截图
 │   │   └── shot-duel.png             # 本地双人 / 三档 AI 分屏对战截图
-│   └── playword/
-│       ├── icon.png                  # PlayWord 512x512 应用图标
+│   ├── playword/
+│   │   ├── icon.png                  # PlayWord 512x512 应用图标
+│   │   ├── feature-graphic.png       # 1024x500 主视觉与 Open Graph 分享卡片图
+│   │   ├── shot-home.png             # 暖纸米白学习首页截图
+│   │   ├── shot-study.png            # FSRS 背词与动词变形截图
+│   │   ├── shot-duel.png             # 单人词汇对抗截图
+│   │   ├── shot-ipa.png              # 48 英音音标矩阵截图
+│   │   ├── shot-arcade.png           # 5 模式游乐场大厅截图
+│   │   └── shot-lexicon.png          # 16 册考纲词书浏览器截图
+│   └── conquergo/
+│       ├── icon.png                  # ConquerGo 512x512 应用图标
 │       ├── feature-graphic.png       # 1024x500 主视觉与 Open Graph 分享卡片图
-│       ├── shot-home.png             # 暖纸米白学习首页截图
-│       ├── shot-study.png            # FSRS 背词与动词变形截图
-│       ├── shot-duel.png             # 单人词汇对抗截图
-│       ├── shot-amber.png            # 琥珀书页主题截图
-│       └── shot-lexicon.png          # 16 册考纲词书浏览器截图
+│       ├── shot-conquest.png         # 亚欧非大沙盘征服与地中海渡海战船截图
+│       ├── shot-sandbox.png          # 19 国大沙盘选国地图截图
+│       ├── shot-campaign.png         # 战役多线派兵与迷雾战场截图
+│       ├── shot-diplomacy.png        # 轻量外交（停战/结盟/挑拨）截图
+│       ├── shot-heroes.png           # 62 历史传奇兵种与副将舞台截图
+│       └── shot-growth.png           # 24 世界宝物与 4 系战略天赋截图
 ├── ArrowGO/
 │   ├── index.html                    # Arrow Go 完整海外落地页（社媒导流主落点）
 │   └── privacy/
 │       └── index.html                # Arrow Go 五语隐私政策（含 v1.10.2 AdMob + UMP 披露）
-└── PlayWord/
-    ├── index.html                    # PlayWord 产品落地页
+├── PlayWord/
+│   ├── index.html                    # PlayWord 产品落地页
+│   └── privacy/
+│       └── index.html                # PlayWord 多语隐私政策（纯离线无广告）
+└── ConquerGo/
+    ├── index.html                    # ConquerGo 产品落地页
     └── privacy/
-        └── index.html                # PlayWord 多语隐私政策（v1.0.0 纯离线无广告）
+        └── index.html                # ConquerGo 五语隐私政策（含 v0.1.44 AdMob + UMP 披露）
 ```
 
 GitHub Pages 上线访问地址（注意路径区分大小写）：
@@ -43,6 +57,8 @@ GitHub Pages 上线访问地址（注意路径区分大小写）：
 - **Arrow Go 隐私政策 URL**：`https://ppgiao123.github.io/ArrowGO/privacy/`
 - **PlayWord 产品落地页**：`https://ppgiao123.github.io/PlayWord/`
 - **PlayWord 隐私政策 URL**：`https://ppgiao123.github.io/PlayWord/privacy/`
+- **ConquerGo 产品落地页**：`https://ppgiao123.github.io/ConquerGo/`
+- **ConquerGo 隐私政策 URL**：`https://ppgiao123.github.io/ConquerGo/privacy/`
 - **AdMob `app-ads.txt`**：`https://ppgiao123.github.io/app-ads.txt`
 
 ## Google Play Console 填写对照
@@ -51,6 +67,7 @@ GitHub Pages 上线访问地址（注意路径区分大小写）：
 - **Store settings -> Website（开发者官网）**：`https://ppgiao123.github.io/`
 - **App content -> Privacy policy（Arrow Go 隐私政策 URL）**：`https://ppgiao123.github.io/ArrowGO/privacy/`
 - **App content -> Privacy policy（PlayWord 隐私政策 URL）**：`https://ppgiao123.github.io/PlayWord/privacy/`
+- **App content -> Privacy policy（ConquerGo 隐私政策 URL）**：`https://ppgiao123.github.io/ConquerGo/privacy/`
 
 ## 10 秒切换上线链接（Google Play / Poki / CrazyGames / 社媒）
 

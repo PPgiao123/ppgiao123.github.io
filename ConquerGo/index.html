@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConquerGo: City Conquest — 2D Real-Time Strategy &amp; Grand Conquest | PPgiao123</title>
+  <meta name="description" content="Command 62 illustrated historical units across 27 tactical campaign maps and 19-nation Eurasia &amp; North Africa grand conquest sandboxes with sea lanes, diplomacy, and offline solo play.">
+  <link rel="icon" type="image/png" href="../assets/conquergo/icon.png">
+  <link rel="apple-touch-icon" href="../assets/conquergo/icon.png">
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ConquerGo: City Conquest — 2D Real-Time City Siege &amp; Empire Strategy">
+  <meta property="og:description" content="27 tactical campaigns, 19-nation Eurasia &amp; North Africa sandbox, 62 hand-drawn historical units, war galleys, and lightweight diplomacy. Play offline solo in 5 languages.">
+  <meta property="og:url" content="https://ppgiao123.github.io/ConquerGo/">
+  <meta property="og:image" content="https://ppgiao123.github.io/assets/conquergo/feature-graphic.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ConquerGo: City Conquest — 2D Real-Time City Siege &amp; Empire Strategy">
+  <meta name="twitter:description" content="27 tactical campaigns, 19-nation Eurasia &amp; North Africa sandbox, 62 hand-drawn historical units, war galleys, and lightweight diplomacy.">
+  <meta name="twitter:image" content="https://ppgiao123.github.io/assets/conquergo/feature-graphic.png">
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf5eb;
+      --surface: #fffdf8;
+      --surface-elevated: #ffffff;
+      --surface-muted: #f3e9d6;
+      --text: #2a1c11;
+      --body: #55402f;
+      --muted: #78604a;
+      --border: #e5d5bc;
+      --primary: #b54526;
+      --primary-hover: #99371d;
+      --primary-soft: rgba(181, 69, 38, 0.12);
+      --primary-text: #8c3219;
+      --sky: #c48719;
+      --sky-hover: #a66f10;
+      --sky-soft: rgba(196, 135, 25, 0.14);
+      --sky-text: #8a5a08;
+      --glow-mint: rgba(244, 206, 126, 0.45);
+      --glow-sky: rgba(214, 118, 76, 0.22);
+      --shadow-sm: 0 4px 14px rgba(42, 28, 17, 0.07);
+      --shadow-md: 0 14px 36px rgba(42, 28, 17, 0.11);
+      --shadow-lg: 0 22px 54px rgba(42, 28, 17, 0.16);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #15110d;
+        --surface: #201913;
+        --surface-elevated: #292018;
+        --surface-muted: #2a2119;
+        --text: #f3e9d8;
+        --body: #d6c6b2;
+        --muted: #aa9680;
+        --border: #3d3023;
+        --primary: #e6a844;
+        --primary-hover: #d49430;
+        --primary-soft: rgba(230, 168, 68, 0.16);
+        --primary-text: #f6ce82;
+        --sky: #e06d4a;
+        --sky-hover: #cc5937;
+        --sky-soft: rgba(224, 109, 74, 0.16);
+        --sky-text: #f3997d;
+        --glow-mint: rgba(230, 168, 68, 0.14);
+        --glow-sky: rgba(181, 69, 38, 0.18);
+        --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.36);
+        --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.48);
+        --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.62);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 440px at 12% -6%, var(--glow-mint), transparent 65%),
+        radial-gradient(840px 440px at 94% 4%, var(--glow-sky), transparent 62%);
+      background-repeat: no-repeat;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--primary); }
+    button { font: inherit; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      min-height: 66px;
+      padding: 8px 0;
+    }
+
+    .brand-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .studio-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      color: var(--body);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .studio-back:hover,
+    .studio-back:focus-visible {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-name { font-size: 1.12rem; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--body);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    /* Hero Section */
+    .hero { padding: 44px 0 36px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-grid > *,
+    .duel-spotlight > *,
+    .features-grid > * { min-width: 0; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      color: var(--sky-text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--sky);
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.15rem, 4.3vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 26px;
+      font-size: 1.06rem;
+      color: var(--body);
+      max-width: 56ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cta-btn:active { transform: translateY(1px) scale(0.99); }
+    .cta-btn svg { width: 20px; height: 20px; flex: 0 0 auto; }
+
+    .cta-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(181, 69, 38, 0.25);
+    }
+
+    .cta-primary:hover,
+    .cta-primary:focus-visible {
+      background: var(--primary-hover);
+      box-shadow: 0 12px 28px rgba(181, 69, 38, 0.34);
+    }
+
+    .cta-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cta-secondary:hover,
+    .cta-secondary:focus-visible {
+      border-color: var(--sky);
+      background: var(--surface-elevated);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .cta-primary {
+        color: #1f140a;
+        box-shadow: 0 10px 24px rgba(230, 168, 68, 0.24);
+      }
+    }
+
+    .cta-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: inherit;
+      letter-spacing: 0.02em;
+    }
+
+    .cta-secondary .cta-pill {
+      background: var(--sky-soft);
+      color: var(--sky-text);
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .trust-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .social-links[hidden] { display: none; }
+
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .social-chip:hover,
+    .social-chip:focus-visible {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero Showcase */
+    .hero-visual { display: grid; gap: 14px; }
+
+    .keyart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .keyart-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1024 / 500;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .preview-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preview-tab {
+      flex: 1 1 110px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preview-tab.is-active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .preview-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-muted);
+      border-radius: 16px;
+      padding: 12px;
+      min-height: 290px;
+    }
+
+    .preview-stage button {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: zoom-in;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .preview-stage img {
+      width: auto;
+      height: auto;
+      max-height: 280px;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      background: #1c150f;
+    }
+
+    .preview-caption {
+      margin: 10px 2px 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    section.block { padding: 36px 0; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .shot-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .shot-trigger img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .shot-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .shot-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .duel-spotlight {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .duel-stage {
+      background: var(--surface-muted);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .duel-stage .shot-trigger { width: auto; }
+
+    .duel-stage .shot-trigger img {
+      aspect-ratio: 9 / 16;
+      width: auto;
+      max-height: 410px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .duel-copy h3 {
+      margin: 0 0 8px;
+      font-size: 1.28rem;
+      letter-spacing: -0.015em;
+    }
+
+    .duel-copy p {
+      margin: 0 0 12px;
+      color: var(--body);
+      font-size: 0.96rem;
+    }
+
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .info-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--body);
+      border: 1px solid var(--border);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      flex: 0 0 auto;
+    }
+
+    .feature-icon--sky {
+      background: var(--sky-soft);
+      color: var(--sky-text);
+    }
+
+    .feature-icon svg { width: 22px; height: 22px; }
+
+    .feature-card h3 { margin: 0 0 5px; font-size: 1.06rem; }
+    .feature-card p { margin: 0; color: var(--body); font-size: 0.93rem; }
+
+    .support-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .support-meta h2 { margin: 0 0 6px; font-size: 1.25rem; }
+
+    .pkg {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--sky-soft);
+      color: var(--sky-text);
+      margin-bottom: 8px;
+    }
+
+    .support-meta p { margin: 0; color: var(--body); font-size: 0.94rem; }
+    .support-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus-visible {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 22px 0 42px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer a { color: var(--muted); text-decoration: underline; }
+
+    /* Modals & Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 10, 6, 0.76);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop[hidden] { display: none; }
+
+    .modal-dialog {
+      width: min(480px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-dialog--lightbox {
+      width: auto;
+      max-width: min(92vw, 960px);
+      padding: 14px;
+    }
+
+    .modal-dialog--lightbox img {
+      max-height: 80vh;
+      width: auto;
+      margin: 0 auto;
+      border-radius: 12px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-dialog h3 { margin: 0 36px 10px 0; font-size: 1.2rem; }
+    .modal-dialog p { margin: 0 0 14px; color: var(--body); font-size: 0.95rem; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    .lightbox-caption {
+      margin: 10px 6px 2px;
+      text-align: center;
+      color: var(--body);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .duel-spotlight { grid-template-columns: 1fr; }
+      .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: 26px; }
+      .nav-links a { padding: 6px 8px; font-size: 0.85rem; }
+      .cta-row { flex-direction: column; }
+      .cta-btn { width: 100%; }
+      .features-grid { grid-template-columns: 1fr; }
+      .shots-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 8px;
+        gap: 12px;
+      }
+      .shot-card { flex: 0 0 68%; scroll-snap-align: start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a class="studio-back" href="../" aria-label="Back to PPgiao123 studio homepage">&larr; PPgiao123</a>
+        <a class="brand" href="./">
+          <img src="../assets/conquergo/icon.png" alt="ConquerGo app icon" width="36" height="36">
+          <span class="brand-name">ConquerGo</span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#screenshots">Screenshots</a>
+        <a href="#features">Features</a>
+        <a href="#support">Support</a>
+        <a href="./privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="ConquerGo Overview">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            2D Real-Time City Conquest &middot; Offline Solo Strategy
+          </div>
+          <h1>Draw Your Routes. Forge an Empire.</h1>
+          <p class="hero-subtitle">
+            Lead 62 hand-drawn historical units across 27 tactical campaign maps and 19-nation Eurasia &amp; North Africa grand conquest sandboxes—complete with Mediterranean sea lanes, classical war galleys, lightweight diplomacy, and zero paywalls.
+          </p>
+
+          <div class="cta-row">
+            <button type="button" class="cta-btn cta-primary" id="cta-play-store">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.997.61-1.335zm11.24 11.242l2.747 2.747-10.777 6.13 8.03-8.877zm3.896-2.216l2.48 1.411c.76.432.76 1.526 0 1.958l-2.48 1.411-3.035-3.035 3.035-1.745zM6.82 2.067l10.777 6.13-2.747 2.747-8.03-8.877z"/>
+              </svg>
+              <span class="cta-label">Google Play</span>
+              <span class="cta-pill">Android Release</span>
+            </button>
+
+            <button type="button" class="cta-btn cta-secondary" id="cta-windows-build">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="14" rx="2"/>
+                <path d="M8 21h8"/>
+                <path d="M12 18v3"/>
+              </svg>
+              <span class="cta-label">Windows Edition</span>
+              <span class="cta-pill">v0.1.44 Ready</span>
+            </button>
+          </div>
+
+          <div class="trust-strip" aria-label="Game highlights">
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Offline Solo &middot; No Account
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Zero Real-Money IAP
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              5 Languages (Full Arabic RTL)
+            </span>
+          </div>
+
+          <div class="social-links" id="social-links" hidden aria-label="Official Channels"></div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="keyart-card">
+            <img src="../assets/conquergo/feature-graphic.png" alt="ConquerGo: City Conquest key visual across the Mediterranean and Eurasia" width="1024" height="500">
+          </div>
+
+          <div class="preview-card" aria-label="Interactive Game Preview">
+            <div class="preview-tabs" role="tablist" aria-label="Select gameplay view">
+              <button type="button" class="preview-tab is-active" role="tab" aria-selected="true"
+                data-src="../assets/conquergo/shot-conquest.png"
+                data-alt="ConquerGo Grand Afro-Eurasia conquest battle with Mediterranean war galleys and marching legions"
+                data-caption="Grand Conquest · Sea Lanes, War Galleys &amp; Multi-Front Sieges">Grand Conquest</button>
+              <button type="button" class="preview-tab" role="tab" aria-selected="false"
+                data-src="../assets/conquergo/shot-sandbox.png"
+                data-alt="ConquerGo 19-nation Afro-Eurasia world sandbox nation selection map with flags"
+                data-caption="19 Classical Empires · Pick Rome, Tang, Persia, Sparta, Carthage &amp; More">19 Empires</button>
+              <button type="button" class="preview-tab" role="tab" aria-selected="false"
+                data-src="../assets/conquergo/shot-heroes.png"
+                data-alt="ConquerGo Spartan Hoplite 2D unit showcase with corps deputy slots and 62 historical units"
+                data-caption="62 Historical Units · Star Tiers, Active Skills &amp; Corps Deputies">62 Units</button>
+              <button type="button" class="preview-tab" role="tab" aria-selected="false"
+                data-src="../assets/conquergo/shot-diplomacy.png"
+                data-alt="ConquerGo diplomacy modal showing Truce, Alliance, and Incite options with national flags"
+                data-caption="Lightweight Diplomacy · Negotiate Truces, Forge Alliances &amp; Incite Rivals">Diplomacy</button>
+            </div>
+            <div class="preview-stage">
+              <button type="button" id="hero-preview-zoom" aria-label="Enlarge ConquerGo screenshot">
+                <img id="hero-preview-img" src="../assets/conquergo/shot-conquest.png" alt="ConquerGo Grand Afro-Eurasia conquest battle with Mediterranean war galleys and marching legions">
+              </button>
+            </div>
+            <p class="preview-caption" id="hero-preview-caption">Grand Conquest &middot; Sea Lanes, War Galleys &amp; Multi-Front Sieges</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="screenshots" aria-label="In-Game Screenshots">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">In-Game Capture</div>
+          <h2>Hand-Drawn Classical Battles &amp; Empire Progression</h2>
+        </div>
+        <p class="section-note">Tap any screenshot to inspect full resolution.</p>
+      </div>
+
+      <div class="shots-grid">
+        <article class="shot-card">
+          <button type="button" class="shot-trigger"
+            data-lightbox-src="../assets/conquergo/shot-conquest.png"
+            data-lightbox-caption="Grand Afro-Eurasia Conquest — Command Roman legions and war galleys across Mediterranean straits">
+            <img src="../assets/conquergo/shot-conquest.png" alt="ConquerGo Grand Conquest Mediterranean battle screenshot" loading="lazy">
+          </button>
+          <h3 class="shot-title">Sea Lanes &amp; Sieges</h3>
+          <p class="shot-desc">Dispatch legions across roads and straits with automatic land-to-galley transitions.</p>
+        </article>
+
+        <article class="shot-card">
+          <button type="button" class="shot-trigger"
+            data-lightbox-src="../assets/conquergo/shot-sandbox.png"
+            data-lightbox-caption="19-Nation World Sandbox — Choose from 19 classical empires across up to 81 cities with portrait &amp; landscape zoom">
+            <img src="../assets/conquergo/shot-sandbox.png" alt="ConquerGo 19-nation sandbox map selection screenshot" loading="lazy">
+          </button>
+          <h3 class="shot-title">19-Empire Sandbox</h3>
+          <p class="shot-desc">Lead Rome, Tang, Persia, Macedon, Carthage, Sparta, or Vikings across 81 cities.</p>
+        </article>
+
+        <article class="shot-card">
+          <button type="button" class="shot-trigger"
+            data-lightbox-src="../assets/conquergo/shot-campaign.png"
+            data-lightbox-caption="27 Tactical Campaigns — Master Infantry > Archers > Cavalry counters, weather storms, and fog-of-war sieges">
+            <img src="../assets/conquergo/shot-campaign.png" alt="ConquerGo tactical campaign battle with fog of war and counter routes" loading="lazy">
+          </button>
+          <h3 class="shot-title">27 Tactical Campaigns</h3>
+          <p class="shot-desc">5 historical chapters featuring multi-faction clashes, rainstorms, and fog of war.</p>
+        </article>
+
+        <article class="shot-card">
+          <button type="button" class="shot-trigger"
+            data-lightbox-src="../assets/conquergo/shot-heroes.png"
+            data-lightbox-caption="62 Illustrated Historical Units — Level up, ascend 0★–5★, unlock Lv.10–50 skills, and assign 2 Corps Deputies">
+            <img src="../assets/conquergo/shot-heroes.png" alt="ConquerGo Spartan Hoplite showcase and historical troops roster" loading="lazy">
+          </button>
+          <h3 class="shot-title">62 Historical Units</h3>
+          <p class="shot-desc">Collect hand-drawn Infantry, Archers, and Cavalry with 0★–5★ upgrades and Corps passives.</p>
+        </article>
+      </div>
+
+      <article class="duel-spotlight">
+        <div class="duel-stage">
+          <button type="button" class="shot-trigger"
+            data-lightbox-src="../assets/conquergo/shot-diplomacy.png"
+            data-lightbox-caption="Lightweight Empire Diplomacy — Sign Truces, build Alliances for trade gold &amp; border defense, or Incite rivals into war">
+            <img src="../assets/conquergo/shot-diplomacy.png" alt="ConquerGo diplomacy panel screenshot" loading="lazy">
+          </button>
+        </div>
+        <div class="duel-copy">
+          <div class="section-kicker">Diplomacy, Relics &amp; Strategic Talents</div>
+          <h3>Outmaneuver Rivals On and Off the Battlefield</h3>
+          <p>
+            Open Diplomacy mid-campaign to pause the frontlines, sign timed Truces with threatening neighbors, forge Alliances for trade income and mutual defense, or pay to Incite rival powers into war. Pair your legions with 24 World Relics and 4 Strategic Talent branches—all earned purely through gameplay with zero real-money paywalls.
+          </p>
+          <div class="pill-list">
+            <span class="info-pill">Truce &amp; Alliance</span>
+            <span class="info-pill">Incite Rivals</span>
+            <span class="info-pill">Auto Logistics</span>
+            <span class="info-pill">24 World Relics</span>
+            <span class="info-pill">4 Talent Branches</span>
+          </div>
+          <div style="margin-top: 14px;">
+            <button type="button" class="btn-outline shot-trigger" style="width:auto; padding:9px 14px; border:1px solid var(--border); background:var(--surface-muted);"
+              data-lightbox-src="../assets/conquergo/shot-growth.png"
+              data-lightbox-caption="24 World Relics &amp; 4 Strategic Talents — Equip Excalibur, Aegis, Roman Aquila, and customize march speed, economy, and defense">
+              Inspect 24 World Relics &amp; Talents &rarr;
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="block" id="features" aria-label="Core Gameplay Features">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Core Strategy Pillars</div>
+          <h2>Fast Route-Drawing Tactics Meets Grand Strategy Depth</h2>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="M13 5l7 7-7 7"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Intuitive Real-Time Route Tactics</h3>
+            <p>Drag from any stronghold to maintain supply lines, reinforce threatened forts, or recall routes instantaneously—backed by Rapid Dispatch, Recruitment, and the Infantry &gt; Archers &gt; Cavalry counter triangle.</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--sky" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>27 Campaigns &amp; 19-Empire Grand Maps</h3>
+            <p>Conquer 5 handcrafted campaign chapters (27 maps) and 2 sprawling World Conquest sandboxes (up to 19 empires &amp; 81 cities) with mid-battle save &amp; resume, sea crossings, and rear logistics automation.</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--sky" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>62 Units, Corps Formation &amp; 24 Relics</h3>
+            <p>Collect and ascend 62 2D hand-drawn historical troops from 0★ to 5★, unlock Lv.10–50 signature skills, assign 2 same-class Corps Deputies for 12 battlefield passives, and equip 24 World Relics.</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Fair Solo Play, 5 Languages &amp; Privacy</h3>
+            <p>Full portrait &amp; landscape adaptation in English, 简体中文, Español, العربية (full RTL), and Français. Zero real-money IAP, zero forced pop-up ads, optional Android rewarded videos with Google UMP consent, and local-only saves.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="support" aria-label="Developer Support and Legal">
+      <div class="support-panel">
+        <div class="support-meta">
+          <div class="pkg">com.ppgiao123.conquergo</div>
+          <h2>Developer Support &amp; Public Policies</h2>
+          <p>Published by <strong>PPgiao123</strong>. Questions, bug reports, or privacy requests: <a href="mailto:p981393625@gmail.com">p981393625@gmail.com</a></p>
+        </div>
+        <div class="support-actions">
+          <a class="btn-outline" href="../">All Apps by PPgiao123</a>
+          <a class="btn-outline" href="./privacy/">Privacy Policy</a>
+          <a class="btn-outline" href="mailto:p981393625@gmail.com?subject=ConquerGo%20Support">Email Support</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 PPgiao123 &middot; ConquerGo: City Conquest</span>
+      <span>
+        <a href="../">All Apps by PPgiao123</a> &middot;
+        <a href="./privacy/">Privacy Policy</a> &middot;
+        <a href="mailto:p981393625@gmail.com">p981393625@gmail.com</a>
+      </span>
+    </footer>
+  </main>
+
+  <!-- Google Play / Windows Edition Info Modal -->
+  <div class="modal-backdrop" id="cta-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cta-modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="cta-modal-close" aria-label="Close modal">&times;</button>
+      <h3 id="cta-modal-title">ConquerGo: City Conquest</h3>
+      <p id="cta-modal-body"></p>
+      <div class="modal-actions" id="cta-modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="modal-dialog modal-dialog--lightbox">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Close screenshot">&times;</button>
+      <img id="lightbox-img" src="../assets/conquergo/shot-conquest.png" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var CONQUERGO_LINKS = {
+        googlePlayUrl: "", // e.g. "https://play.google.com/store/apps/details?id=com.ppgiao123.conquergo"
+        windowsUrl: "",    // Optional direct release page URL
+        xUrl: "",
+        instagramUrl: "",
+        youtubeUrl: ""
+      };
+
+      var EMAIL_SUPPORT_HREF = "mailto:p981393625@gmail.com?subject=ConquerGo%20Early%20Access%20%2F%20Feedback";
+
+      var ctaModal = document.getElementById("cta-modal");
+      var ctaModalTitle = document.getElementById("cta-modal-title");
+      var ctaModalBody = document.getElementById("cta-modal-body");
+      var ctaModalActions = document.getElementById("cta-modal-actions");
+
+      function openCtaModal(title, body, primaryHref, primaryLabel) {
+        ctaModalTitle.textContent = title;
+        ctaModalBody.textContent = body;
+        ctaModalActions.textContent = "";
+
+        if (primaryHref && primaryLabel) {
+          var actionLink = document.createElement("a");
+          actionLink.className = "cta-btn cta-primary";
+          actionLink.href = primaryHref;
+          actionLink.textContent = primaryLabel;
+          ctaModalActions.appendChild(actionLink);
+        }
+
+        var dismissBtn = document.createElement("button");
+        dismissBtn.type = "button";
+        dismissBtn.className = "cta-btn cta-secondary";
+        dismissBtn.textContent = "Close";
+        dismissBtn.addEventListener("click", closeCtaModal);
+        ctaModalActions.appendChild(dismissBtn);
+
+        ctaModal.hidden = false;
+      }
+
+      function closeCtaModal() {
+        ctaModal.hidden = true;
+      }
+
+      function promoteButtonToLink(buttonEl, url, pillText) {
+        var linkEl = document.createElement("a");
+        linkEl.id = buttonEl.id;
+        linkEl.className = buttonEl.className;
+        linkEl.href = url;
+        linkEl.target = "_blank";
+        linkEl.rel = "noopener noreferrer";
+        while (buttonEl.firstChild) {
+          linkEl.appendChild(buttonEl.firstChild);
+        }
+        var pill = linkEl.querySelector(".cta-pill");
+        if (pill && pillText) {
+          pill.textContent = pillText;
+        }
+        buttonEl.parentNode.replaceChild(linkEl, buttonEl);
+      }
+
+      var playBtn = document.getElementById("cta-play-store");
+      if (CONQUERGO_LINKS.googlePlayUrl) {
+        promoteButtonToLink(playBtn, CONQUERGO_LINKS.googlePlayUrl, "Free");
+      } else {
+        playBtn.addEventListener("click", function () {
+          openCtaModal(
+            "Android Release (Google Play)",
+            "ConquerGo: City Conquest v0.1.44 is preparing for release on Google Play with full portrait & landscape play, 5 languages, and Google UMP privacy compliance. Contact PPgiao123 for testing invitations or release updates.",
+            EMAIL_SUPPORT_HREF,
+            "Contact Developer"
+          );
+        });
+      }
+
+      var winBtn = document.getElementById("cta-windows-build");
+      if (CONQUERGO_LINKS.windowsUrl) {
+        promoteButtonToLink(winBtn, CONQUERGO_LINKS.windowsUrl, "v0.1.44");
+      } else {
+        winBtn.addEventListener("click", function () {
+          openCtaModal(
+            "ConquerGo v0.1.44 for Windows",
+            "ConquerGo: City Conquest standalone Windows x64 edition runs 100% offline with zero ad SDKs, resizable portrait & widescreen views, and portable JSON save export/import.",
+            EMAIL_SUPPORT_HREF,
+            "Request Support / Feedback"
+          );
+        });
+      }
+
+      var socialContainer = document.getElementById("social-links");
+      var socialSpecs = [
+        { key: "xUrl", label: "Follow on X" },
+        { key: "instagramUrl", label: "Instagram" },
+        { key: "youtubeUrl", label: "YouTube" }
+      ];
+      var activeSocialCount = 0;
+      socialSpecs.forEach(function (spec) {
+        var href = CONQUERGO_LINKS[spec.key];
+        if (!href) return;
+        var chip = document.createElement("a");
+        chip.className = "social-chip";
+        chip.href = href;
+        chip.target = "_blank";
+        chip.rel = "noopener noreferrer";
+        chip.textContent = spec.label;
+        socialContainer.appendChild(chip);
+        activeSocialCount += 1;
+      });
+      if (activeSocialCount > 0) {
+        socialContainer.hidden = false;
+      }
+
+      document.getElementById("cta-modal-close").addEventListener("click", closeCtaModal);
+      ctaModal.addEventListener("click", function (e) {
+        if (e.target === ctaModal) closeCtaModal();
+      });
+
+      var previewTabs = document.querySelectorAll(".preview-tab");
+      var previewImg = document.getElementById("hero-preview-img");
+      var previewCaption = document.getElementById("hero-preview-caption");
+      var previewZoom = document.getElementById("hero-preview-zoom");
+
+      previewTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          previewTabs.forEach(function (t) {
+            t.classList.remove("is-active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("is-active");
+          tab.setAttribute("aria-selected", "true");
+          previewImg.src = tab.getAttribute("data-src");
+          previewImg.alt = tab.getAttribute("data-alt");
+          previewCaption.textContent = tab.getAttribute("data-caption");
+        });
+      });
+
+      var lightbox = document.getElementById("lightbox-modal");
+      var lightboxImg = document.getElementById("lightbox-img");
+      var lightboxCaption = document.getElementById("lightbox-caption");
+
+      function openLightbox(src, alt, caption) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || caption || "ConquerGo screenshot";
+        lightboxCaption.textContent = caption || "";
+        lightbox.hidden = false;
+      }
+
+      function closeLightbox() {
+        lightbox.hidden = true;
+      }
+
+      previewZoom.addEventListener("click", function () {
+        openLightbox(previewImg.src, previewImg.alt, previewCaption.textContent);
+      });
+
+      document.querySelectorAll(".shot-trigger").forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          var img = trigger.querySelector("img");
+          openLightbox(
+            trigger.getAttribute("data-lightbox-src"),
+            img ? img.alt : "",
+            trigger.getAttribute("data-lightbox-caption")
+          );
+        });
+      });
+
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeCtaModal();
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "59632fbe31f4429789926275b44cf332"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
